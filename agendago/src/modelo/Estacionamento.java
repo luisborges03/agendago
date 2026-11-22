@@ -1,5 +1,6 @@
 package modelo;
 import excecao.RegraNegocioException;
+
 public class Estacionamento implements Tarifavel {
     private String placa;
     private double valorHora;

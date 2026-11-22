@@ -4,7 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-//os itens venda so existe como parte de item venda(a venda guarda a propria lista)
+//os itens venda so existem como parte de item venda(a venda guarda a propria lista)
 public class Venda {
     private final int codigo;
     private final LocalDate dataVenda;
@@ -18,12 +18,12 @@ public class Venda {
     //permite informar a data (usada ao carregar de arquivo)
     public Venda(int codigo, LocalDate dataVenda, Evento evento, Participante participante,
                  List<ItemVenda> itens) throws RegraNegocioException {
-        if(codigo <= 0) throw new RegraNegocioException("Código da venda deve ser positivo");
-        if(dataVenda == null) throw new RegraNegocioException("Data da venda é obrigatória");
+        if(codigo <= 0) throw new RegraNegocioException("Código da venda deve ser positivo.");
+        if(dataVenda == null) throw new RegraNegocioException("Data da venda é obrigatória.");
         if(evento == null || participante == null)
-            throw new RegraNegocioException("Evento e participante são obrigatórios");
+            throw new RegraNegocioException("Evento e participante são obrigatórios.");
         if(itens == null || itens.isEmpty())
-            throw new RegraNegocioException("A venda precisa de ao menos um item");
+            throw new RegraNegocioException("A venda precisa de ao menos um item.");
         this.codigo = codigo;
         this.dataVenda = dataVenda;
         this.evento = evento;

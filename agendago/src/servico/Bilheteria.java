@@ -4,7 +4,7 @@ import modelo.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.List;
+import java.util.List; 
 //:(
 //Serviço central trabalha apenas com os tipos abstratos(Tarifavel/ItemVenda) nunca usa instanceof, getClass() ou cast para descobrir o tipo concreto.
 public class Bilheteria {

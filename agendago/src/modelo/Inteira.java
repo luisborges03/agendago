@@ -6,4 +6,3 @@ public class Inteira extends Ingresso {
     }
     @Override public double calcularValor() { return getValorBase(); }
 }
-//aqui nao mudou muito :)

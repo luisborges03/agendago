@@ -1,3 +1,4 @@
+package execucao;
 import excecao.LotacaoEsgotadaException;
 import excecao.RegraNegocioException;
 import modelo.*;
@@ -6,8 +7,9 @@ import servico.Bilheteria;
 import java.time.LocalDate;
 import java.util.List;
 
+
 /** Teste pelo console da Etapa 2: exercita o domínio e mostra as exceções sendo tratadas. */
-public class TesteConsole {
+public class Principal {
     public static void main(String[] args) {
         Bilheteria b = new Bilheteria();
 

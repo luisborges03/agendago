@@ -9,7 +9,6 @@ public abstract class Ingresso implements Tarifavel {
         this.codigo = codigo;
         this.valorBase = valorBase;
     }
-    //eu alterei para cada tipo de ingresso define seu preço
     @Override public abstract double calcularValor();
     @Override public int vagasOcupadas() { return 1; }
     @Override public String getDescricao() { return getClass().getSimpleName() + " #" + codigo; }

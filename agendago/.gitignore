@@ -1,2 +1,4 @@
-out/
 *.class
+bin/
+target/
+out/
