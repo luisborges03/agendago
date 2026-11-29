@@ -1,0 +1,44 @@
+package persistencia;
+import excecao.RegraNegocioException;
+import modelo.Participante;
+import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class ParticipanteRepositorio {
+    private static final String ARQUIVO = "participantes.csv";
+    public void salvar(List<Participante> participantes) throws IOException 
+    {
+        try(BufferedWriter bw = new BufferedWriter(new FileWriter(ARQUIVO))) 
+        {
+            for(Participante p : participantes) 
+            {
+                bw.write(p.getCpf() + ";" + p.getNome() + ";" + p.getEmail());
+                bw.newLine();
+            }
+        }
+    }
+    public List<Participante> carregar() {
+        List<Participante> lista = new ArrayList<>();
+        File f = new File(ARQUIVO);
+        if(!f.exists()) return lista;
+        try(BufferedReader br = new BufferedReader(new FileReader(ARQUIVO)))    
+        {
+            String linha;
+            while((linha = br.readLine()) != null) 
+            {
+                if(linha.isBlank()) continue;
+                String[] p = linha.split(";");
+                try{
+                    lista.add(new Participante(p[0], p[1], p[2]));
+                } catch(RegraNegocioException | RuntimeException ex) {
+                    System.err.println("Linha inválida ignorada: " + linha + " → " + ex.getMessage());
+                }
+            }
+        } catch (IOException e) 
+        {
+            System.err.println("Erro ao ler " + ARQUIVO + ": " + e.getMessage());
+        }
+        return lista;
+    }
+}
