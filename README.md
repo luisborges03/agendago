@@ -59,3 +59,39 @@ Classe(s): Camada de persistencia.
 RF10: 
 Oferecer interface grafica Swing com tela de cadastro (formulario) e tela de listagem (tabela), exibindo erros de regra de negocio em mensagem ao usuario.
 Classe(s): Pacote gui.
+
+== Principios SOLID Aplicados ==
+
+S - Principio de responsabilidade unica
+
+Repositórios(EventoRepositorio, ParticipanteRepositorio, VendaRepositorio): cada um so cuida de ler e gravar um tipo de dado em CSV.
+Participante: guarda os dados e valida CPF, nome e e-mail.
+Ingresso: guarda código e valor base e valida os dois.
+TelaPrincipal: só interface. As regras de negócio ficam em Bilheteria.
+
+Exemplo de Ingresso: 
+    protected Ingresso(int codigo, double valorBase) throws RegraNegocioException {
+            if(codigo <= 0) throw new RegraNegocioException("Código do ingresso deve ser positivo");
+            if(valorBase <= 0) throw new RegraNegocioException("Valor base deve ser maior que zero");
+            this.codigo = codigo;
+            this.valorBase = valorBase;
+        }
+    
+    
+O - Principio aberto/fechado
+
+Bilheteria.vender não pergunta o tipo do item:
+    evento.reservar(venda.vagasOcupadas());
+Se criar um novo tipo de ingresso (ex.: Camarote), Bilheteria, Venda e ItemVenda não mudam. Exige apenas criar a classe e estender Ingresso.
+
+
+L - Substituicao de Liskov
+
+Inteira, MeiaEntrada e Vip estendem Ingresso e podem ser usados em qualquer lugar que espere um Ingresso ou Tarifavel. O contrato é respeitado:
+
+vagasOcupadas() retorna 1 na base, Estacionamento (que implementa Tarifavel direto) pode retornar 0 sem quebrar a logica da venda.
+calcularValor() e abstrato, entao cada subclasse e obrigada a cumprir o contrato.
+
+I - Segregacao de interfaces
+
+Tarifavel é uma interface pequena e coesa (calcularValor, vagasOcupadas, getDescricao). Estacionamento não precisa herdar de Ingresso (código, valor base) só para ser vendido, e ItemVenda depende apenas do que usa.
