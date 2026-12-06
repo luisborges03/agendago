@@ -1,15 +1,14 @@
 package gui;
 import excecao.RegraNegocioException;
-import modelo.Evento;
-import modelo.Participante;
-import servico.Bilheteria;
-import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import modelo.Evento;
+import servico.Bilheteria;
 
 public class TelaPrincipal extends JFrame {
     private final Bilheteria bilheteria;

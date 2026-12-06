@@ -1,16 +1,17 @@
 package persistencia;
 import excecao.RegraNegocioException;
-import modelo.Evento;
 import java.io.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import modelo.Evento;
 
 public class EventoRepositorio 
 {
-    private static final String ARQUIVO = "eventos.csv";
+    private static final String ARQUIVO = "dados/eventos.csv";
     public void salvar(List<Evento> eventos) throws IOException 
     {
+        new File("dados").mkdirs();
         try(BufferedWriter bw = new BufferedWriter(new FileWriter(ARQUIVO))) 
         {
             for(Evento e : eventos) 

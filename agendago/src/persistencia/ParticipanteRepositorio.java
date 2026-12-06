@@ -1,14 +1,15 @@
 package persistencia;
 import excecao.RegraNegocioException;
-import modelo.Participante;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
+import modelo.Participante;
 
 public class ParticipanteRepositorio {
-    private static final String ARQUIVO = "participantes.csv";
+    private static final String ARQUIVO = "dados/participantes.csv";
     public void salvar(List<Participante> participantes) throws IOException 
     {
+        new File("dados").mkdirs();
         try(BufferedWriter bw = new BufferedWriter(new FileWriter(ARQUIVO))) 
         {
             for(Participante p : participantes) 
