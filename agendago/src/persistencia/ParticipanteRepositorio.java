@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import modelo.Participante;
 
-public class ParticipanteRepositorio {
+public class ParticipanteRepositorio implements ParticipantePersistencia{
     private static final String ARQUIVO = "dados/participantes.csv";
     public void salvar(List<Participante> participantes) throws IOException 
     {

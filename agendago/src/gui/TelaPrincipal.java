@@ -10,12 +10,18 @@ import javax.swing.table.DefaultTableModel;
 import modelo.Evento;
 import servico.Bilheteria;
 
+import persistencia.EventoRepositorio;
+import persistencia.ParticipanteRepositorio;
+import persistencia.VendaRepositorio;
+
 public class TelaPrincipal extends JFrame {
     private final Bilheteria bilheteria;
     private DefaultTableModel modeloTabela;
     private JTable tabela;
     public TelaPrincipal() {
-        bilheteria = new Bilheteria();
+        bilheteria = new Bilheteria(new EventoRepositorio(),
+                                new ParticipanteRepositorio(),
+                                new VendaRepositorio());
         bilheteria.carregarDados(); //carrega do CSV ao abrir a tela
         configurarJanela();
         criarAbas();

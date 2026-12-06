@@ -1,27 +1,35 @@
 package servico;
 import excecao.RegraNegocioException;
-import modelo.*;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.List; 
-
-//imports de persistencia E3
-import persistencia.EventoRepositorio;
-import persistencia.ParticipanteRepositorio;
-import persistencia.VendaRepositorio;
-import java.io.IOException;
+import java.util.List;
+import modelo.*;
+import persistencia.EventoPersistencia;
+import persistencia.ParticipantePersistencia;
+import persistencia.VendaPersistencia;
 
 public class Bilheteria {
     private final List<Evento> eventos = new ArrayList<>();
     private final List<Participante> participantes = new ArrayList<>();
     private final List<Venda> vendas = new ArrayList<>();
-    //novos private final
-    private final EventoRepositorio eventoRepo = new EventoRepositorio();
-    private final ParticipanteRepositorio participanteRepo = new ParticipanteRepositorio();
-    private final VendaRepositorio vendaRepo = new VendaRepositorio();
+    
+    private final EventoPersistencia eventoRepo;
+    private final ParticipantePersistencia participanteRepo;
+    private final VendaPersistencia vendaRepo;
+
     private int proximoEvento = 1;
     private int proximaVenda = 1;
+
+    public Bilheteria(EventoPersistencia eventoRepo,
+                    ParticipantePersistencia participanteRepo,
+                    VendaPersistencia vendaRepo) {
+        this.eventoRepo = eventoRepo;
+        this.participanteRepo = participanteRepo;
+        this.vendaRepo = vendaRepo;
+    }
+
     //eventos
     public Evento cadastrarEvento(String nome, LocalDate data, int lotacao) throws RegraNegocioException {
         Evento e = new Evento(proximoEvento, nome, data, lotacao);

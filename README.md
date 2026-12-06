@@ -60,7 +60,11 @@ RF10:
 Oferecer interface grafica Swing com tela de cadastro (formulario) e tela de listagem (tabela), exibindo erros de regra de negocio em mensagem ao usuario.
 Classe(s): Pacote gui.
 
+
+
+
 == Principios SOLID Aplicados ==
+
 
 S - Principio de responsabilidade unica
 
@@ -77,7 +81,7 @@ Exemplo de Ingresso:
             this.valorBase = valorBase;
         }
     
-    
+
 O - Principio aberto/fechado
 
 Bilheteria.vender não pergunta o tipo do item:

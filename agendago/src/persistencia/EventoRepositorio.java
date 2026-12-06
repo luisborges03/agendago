@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import modelo.Evento;
 
-public class EventoRepositorio 
+public class EventoRepositorio implements EventoPersistencia
 {
     private static final String ARQUIVO = "dados/eventos.csv";
     public void salvar(List<Evento> eventos) throws IOException 
